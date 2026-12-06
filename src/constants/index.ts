@@ -43,7 +43,9 @@ export const AUTH_MESSAGE = {
 
 export const AUTH_VALIDATION_MESSAGE = {
   nameRequired: "Name is required",
+  nameTooLong: "Name must be at most 255 characters",
   emailRequired: "Email is required",
+  emailTooLong: "Email must be at most 255 characters",
   invalidEmail: "Invalid email address",
   passwordRequired: "Password is required",
   invalidRole: "Role must be attendee or organizer",

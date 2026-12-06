@@ -360,12 +360,12 @@ Creates a new user account. The password is hashed with bcrypt before storage an
 
 **Request body**
 
-| Field      | Type   | Required | Rules                                             |
-| :--------- | :----- | :------: | :------------------------------------------------ |
-| `name`     | string |   Yes    | Non-empty display name                            |
-| `email`    | string |   Yes    | Valid email address; must be unique               |
-| `password` | string |   Yes    | Non-empty password                                |
-| `role`     | string |    No    | `attendee` or `organizer`; defaults to `attendee` |
+| Field      | Type   | Required | Rules                                                       |
+| :--------- | :----- | :------: | :---------------------------------------------------------- |
+| `name`     | string |   Yes    | Non-empty display name; at most 255 characters              |
+| `email`    | string |   Yes    | Valid email address; at most 255 characters; must be unique |
+| `password` | string |   Yes    | Non-empty password                                          |
+| `role`     | string |    No    | `attendee` or `organizer`; defaults to `attendee`           |
 
 **Example request**
 
@@ -415,10 +415,10 @@ Authenticates a user and returns a signed JWT along with the public user profile
 
 **Request body**
 
-| Field      | Type   | Required | Rules               |
-| :--------- | :----- | :------: | :------------------ |
-| `email`    | string |   Yes    | Valid email address |
-| `password` | string |   Yes    | Non-empty password  |
+| Field      | Type   | Required | Rules                                       |
+| :--------- | :----- | :------: | :------------------------------------------ |
+| `email`    | string |   Yes    | Valid email address; at most 255 characters |
+| `password` | string |   Yes    | Non-empty password                          |
 
 **Example request**
 
