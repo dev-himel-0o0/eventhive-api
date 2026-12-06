@@ -5,11 +5,14 @@ import {
   USER_ROLES,
 } from "../../constants";
 
+const emailSchema = z
+  .string({ error: AUTH_VALIDATION_MESSAGE.emailRequired })
+  .trim()
+  .pipe(z.email(AUTH_VALIDATION_MESSAGE.invalidEmail))
+  .transform((email) => email.toLowerCase());
+
 export const loginSchema = z.object({
-  email: z
-    .string({ error: AUTH_VALIDATION_MESSAGE.emailRequired })
-    .trim()
-    .pipe(z.email(AUTH_VALIDATION_MESSAGE.invalidEmail)),
+  email: emailSchema,
   password: z
     .string({ error: AUTH_VALIDATION_MESSAGE.passwordRequired })
     .min(1, AUTH_VALIDATION_MESSAGE.passwordRequired),
@@ -20,10 +23,7 @@ export const signupSchema = z.object({
     .string({ error: AUTH_VALIDATION_MESSAGE.nameRequired })
     .trim()
     .min(1, AUTH_VALIDATION_MESSAGE.nameRequired),
-  email: z
-    .string({ error: AUTH_VALIDATION_MESSAGE.emailRequired })
-    .trim()
-    .pipe(z.email(AUTH_VALIDATION_MESSAGE.invalidEmail)),
+  email: emailSchema,
   password: z
     .string({ error: AUTH_VALIDATION_MESSAGE.passwordRequired })
     .min(1, AUTH_VALIDATION_MESSAGE.passwordRequired),
