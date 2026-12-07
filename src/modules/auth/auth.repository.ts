@@ -4,7 +4,9 @@ import type { IUserPublicRow, IUserRow } from "./auth.interface";
 
 const findByEmail = async (email: string): Promise<IUserRow | null> => {
   const result = await pool.query<IUserRow>(
-    `SELECT * FROM users WHERE email = $1`,
+    `SELECT id, name, email, password, role
+      FROM users
+      WHERE email = $1`,
     [email],
   );
 

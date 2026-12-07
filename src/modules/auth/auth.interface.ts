@@ -19,8 +19,6 @@ export interface IUserRow extends QueryResultRow {
   email: string;
   password: string;
   role: TRole;
-  created_at: Date;
-  updated_at: Date;
 }
 
 export interface IUserPublicRow extends QueryResultRow {
