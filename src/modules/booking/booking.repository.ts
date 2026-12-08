@@ -100,14 +100,14 @@ const cancel = async (
      updated_at = NOW()
      WHERE id = $1
      RETURNING
-       id,
-       event_id,
-       attendee_id,
-       tickets_booked,
-       total_price,
-       status,
-       created_at,
-       updated_at`,
+      id,
+      event_id,
+      attendee_id,
+      tickets_booked,
+      total_price,
+      status,
+      created_at,
+      updated_at`,
     [bookingId],
   );
 
@@ -120,7 +120,7 @@ const cancel = async (
   const eventUpdateResult = await pool.query(
     `UPDATE events
      SET available_seats = available_seats + $1,
-         updated_at = NOW()
+      updated_at = NOW()
      WHERE id = $2`,
     [ticketsBooked, eventId],
   );
