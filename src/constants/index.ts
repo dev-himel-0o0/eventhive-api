@@ -15,6 +15,7 @@ export const COMMON_MESSAGE = {
   validationError: "Validation Error",
   invalidReference: "Invalid reference",
   invalidData: "Invalid data",
+  invalidRequest: "Invalid request",
   internalServerError: "Internal Server Error",
   routeNotFound: "Route not found",
   malformedJsonBody:

@@ -7,6 +7,8 @@ type TErrorWithCode = {
   code?: string;
   constraint?: string;
   type?: string;
+  status?: number;
+  statusCode?: number;
 };
 
 const sendError = (
@@ -75,6 +77,21 @@ const globalErrorHandler: ErrorRequestHandler = (err, req, res, next) => {
       {
         field: "body",
         message: COMMON_MESSAGE.malformedJsonBody,
+      },
+    ]);
+  }
+
+  const clientErrorStatus = error.statusCode ?? error.status;
+
+  if (
+    typeof clientErrorStatus === "number" &&
+    clientErrorStatus >= 400 &&
+    clientErrorStatus < 500
+  ) {
+    return sendError(res, 400, COMMON_MESSAGE.validationError, [
+      {
+        field: err instanceof URIError ? "id" : error.type ? "body" : "request",
+        message: COMMON_MESSAGE.invalidRequest,
       },
     ]);
   }
