@@ -9,12 +9,14 @@
 
 [![Live API](https://img.shields.io/badge/Live%20API-eventhive--api--indol.vercel.app-success?logo=vercel&logoColor=white)](https://eventhive-api-indol.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-devh--himel--0o0%2Feventhive--api-181717?logo=github&logoColor=white)](https://github.com/dev-himel-0o0/eventhive-api)
+[![Interview Videos](https://img.shields.io/badge/Interview%20Videos-YouTube-FF0000?logo=youtube&logoColor=white)](#interview-videos)
 
 ## Table of Contents
 
 - [Project Overview](#project-overview)
 - [Roles & Permissions](#roles--permissions)
 - [Live Deployment](#live-deployment)
+- [Interview Videos](#interview-videos)
 - [Tech Stack](#tech-stack)
 - [Database Schema](#database-schema)
 - [Project Structure](#project-structure)
@@ -24,6 +26,7 @@
 - [API Endpoints](#api-endpoints)
 - [Error Handling](#error-handling)
 - [Available Scripts](#available-scripts)
+- [Submission Checklist](#submission-checklist)
 - [Roadmap](#roadmap)
 - [License](#license)
 
@@ -75,6 +78,15 @@ The root route returns the API name, so you can verify the deployment quickly:
 curl https://eventhive-api-indol.vercel.app/
 # EventHive API
 ```
+
+## Interview Videos
+
+As required by the assignment, the following two technical interview questions are answered in separate YouTube videos:
+
+| # | Topic                                     | Question answered                                                                                                | Video                                            |
+| :-: | :---------------------------------------- | :--------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| 3 | **SQL Injection & Parameterized Queries** | How SQL injection happens in raw SQL queries and how parameterized queries (`$1`, `$2`) in `pg` prevent it       | [Watch on YouTube](https://youtu.be/aI-3tNsMtmI) |
+| 4 | **Database Connection Pooling**           | What `pg.Pool` connection pooling is and why it is preferred over opening and closing a client for every request | [Watch on YouTube](https://youtu.be/yHcwOwaafyo) |
 
 ## Tech Stack
 
@@ -182,6 +194,7 @@ The application connects to PostgreSQL and creates the following tables with `CR
 │   │   └── event/
 │   │       ├── event.controller.ts
 │   │       ├── event.interface.ts
+│   │       ├── event.middleware.ts    # Event existence and ownership guard
 │   │       ├── event.repository.ts
 │   │       ├── event.route.ts
 │   │       ├── event.service.ts
@@ -197,7 +210,8 @@ The application connects to PostgreSQL and creates the following tables with `CR
 ├── LICENSE
 ├── package.json
 ├── tsconfig.json
-└── tsup.config.ts
+├── tsup.config.ts
+└── vercel.json
 ```
 
 ## Getting Started
@@ -972,6 +986,17 @@ Additional behavior:
 | `npm run build` | Bundle the TypeScript source into `dist/` with `tsup` |
 | `npm start`     | Run the built server from `dist/server.js`            |
 
+## Submission Checklist
+
+| Requirement                    | Deliverable                                                                                                                         |
+| :----------------------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| **GitHub repository (public)** | https://github.com/dev-himel-0o0/eventhive-api                                                                                      |
+| **Live deployment (public)**   | https://eventhive-api-indol.vercel.app/                                                                                             |
+| **Interview videos (public)**  | [SQL Injection & Parameterized Queries](https://youtu.be/aI-3tNsMtmI) · [Database Connection Pooling](https://youtu.be/yHcwOwaafyo) |
+| **API documentation**          | This README — all 10 endpoints documented with request/response examples                                                            |
+| **Environment example**        | [`.env.example`](./.env.example)                                                                                                    |
+| **Database host**              | NeonDB (PostgreSQL)                                                                                                                 |
+
 ## Roadmap
 
 - [x] Express 5 + TypeScript strict project setup
@@ -987,6 +1012,7 @@ Additional behavior:
 - [x] Bookings module — book tickets, list own bookings, cancel booking
 - [x] Seat reservation and restoration
 - [x] Final API documentation for all 10 endpoints
+- [x] Interview videos recorded and linked (SQL injection & connection pooling)
 - [x] Deployment to Vercel
 - [x] PostgreSQL hosted on NeonDB
 
