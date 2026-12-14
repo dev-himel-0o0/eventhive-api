@@ -34,7 +34,6 @@ eventRouter.get(
 eventRouter.patch(
   "/:id",
   authenticate,
-  authorize([USER_ROLE.organizer], COMMON_MESSAGE.eventUpdateForbidden),
   validate({ params: eventIdParamsSchema }),
   authorizeEventOwner(COMMON_MESSAGE.eventUpdateForbidden),
   validate({ body: updateEventSchema }),
@@ -44,7 +43,6 @@ eventRouter.patch(
 eventRouter.delete(
   "/:id",
   authenticate,
-  authorize([USER_ROLE.organizer], COMMON_MESSAGE.eventDeleteForbidden),
   validate({ params: eventIdParamsSchema }),
   authorizeEventOwner(COMMON_MESSAGE.eventDeleteForbidden),
   eventController.deleteEvent,
